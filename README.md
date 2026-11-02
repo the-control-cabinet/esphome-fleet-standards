@@ -17,6 +17,60 @@
 
 ---
 
+## Status at a glance
+
+| Item | Status |
+|---|---|
+| Board profiles A-E and standard blocks | ✅ In use across the fleet ([doc 01](docs/01-profiles.md)) |
+| Naming, secrets, logging and diagnostics conventions | ✅ In use ([doc 02](docs/02-conventions.md)) |
+| Change control: one board first, holds during regressions | ✅ In use ([doc 03](docs/03-change-control.md)), tested by a real regression |
+| Fleet register | ✅ Started ([data/fleet-register.csv](data/fleet-register.csv)) |
+| Shared `packages:` for the standard blocks; VPin board brought onto the standards | ⏳ To do |
+
+## Why standards for 13 small boards
+
+A BMS integrator never lets each outstation be configured differently: the next engineer has to be able to read any controller, find its diagnostics in the same place and update it without surprises. The same applies to an ESPHome fleet. These standards came from real work: a fleet-wide rework (naming, secrets, logging), and a firmware regression (task-watchdog resets on ESPHome 2026.10.x) that the change-control rules contained to a few boards.
+
+## Profiles by role
+
+| Profile | Used for | Bluetooth | MQTT |
+|---|---|---|---|
+| **A. Active-connection proxy** | One per floor (BLE connections to devices) | `bluetooth_proxy: active: true` | Scanner only, discovery off |
+| **B. Passive proxy + logger** | Other rooms (presence) | `active: false` | Scanner only, discovery off |
+| **C. Lean monitoring** | Understairs plant, utility (water metering) | Passive | **None** |
+| **D. Plant, no Bluetooth** | Control room (boiler plant, I/O fully allocated) | None | **None** |
+| **E. Special** | Camera, VPin, OpenTherm node | Per need | None |
+
+## What every board has
+
+| Block | Standard |
+|---|---|
+| API | Encrypted; key from `!secret <hostname_underscored>_key` (kept when renaming) |
+| Wi-Fi | Credentials by `!secret`; fallback hotspot with **one shared password secret**; `captive_portal` |
+| Logging | `level: INFO` (DEBUG only while diagnosing) |
+| Diagnostics | Uptime, Wi-Fi signal, heap free, heap max block, loop time; **reset reason** on the boards under investigation |
+| Published YAML | Sanitised: secrets only, no SSIDs, IPs, MACs or location names |
+
+Standard blocks: [config/standard-blocks.yaml](config/standard-blocks.yaml).
+
+## Change control in practice
+
+```mermaid
+flowchart LR
+    R["Read release notes<br/>+ open issues"] --> O["Update ONE board"]
+    O --> W["Watch 24 h:<br/>uptime, heap, loop time,<br/>reset reason"]
+    W -->|"stable"| G["Roll out in groups"]
+    W -->|"regression"| H["HOLD the fleet<br/>record, report upstream"]
+```
+
+**Tested for real:** ESPHome 2026.10.0 brought task-watchdog resets on active-connection proxies. The rules held the rest of the fleet, the debug sensors ruled out memory and loop blocking within an hour, and the incident was tracked through 2026.10.1 (still failing) to 2026.10.2 ([incident record](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/03-incident-esphome-2026-10-watchdog.md)).
+
+## Conventions worth stealing
+
+- **Hostname** `esp32-<room>`, friendly name `ESP32 <Room>`: one rule, no exceptions.
+- **No `//` comments inside lambdas** (a compile issue on 2026.10) and minimal per-event work in BLE lambdas.
+- **Router-side signal as a cross-check:** since the access points became router-managed, each board's Wi-Fi signal is also visible from the router ([home network monitoring](https://github.com/the-control-cabinet/home-network-monitoring-aimesh-ha)).
+
 ## Documents
 
 | Doc | Contents |

@@ -63,12 +63,14 @@ flowchart LR
     W -->|"regression"| H["HOLD the fleet<br/>record, report upstream"]
 ```
 
-**Tested for real:** ESPHome 2026.10.0 brought task-watchdog resets on active-connection proxies. The rules held the rest of the fleet, the debug sensors ruled out memory and loop blocking within an hour, and the incident was tracked through 2026.10.1 (still failing) to 2026.10.2 ([incident record](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/03-incident-esphome-2026-10-watchdog.md)).
+**Tested for real:** ESPHome 2026.10.0 brought task-watchdog resets on active-connection proxies. The rules held the rest of the fleet, the debug sensors ruled out memory and loop blocking within an hour, and the incident was tracked through 2026.10.1 (still failing) to 2026.10.2 ([incident record](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/03-incident-esphome-2026-10-watchdog.md)). **Then the rule did its job again (19-22 Nov):** a restart counter showed the remaining in-service resets landing on whole multiples of 10 minutes of uptime; the 10-minute list publish was removed on **one board**, which ran 33.6 h clean, and only then on the other seven.
 
 ## Conventions worth stealing
 
 - **Hostname** `esp32-<room>`, friendly name `ESP32 <Room>`: one rule, no exceptions.
 - **No `//` comments inside lambdas** (a compile issue on 2026.10) and minimal per-event work in BLE lambdas.
+- **Keep periodic work small.** An interval lambda runs on the main loop: a 10-minute job that built and published an ~8 KB list caused task-watchdog resets on busy proxies. Publish counts or small per-item messages instead.
+- **Count restarts per board** during an incident (an HA counter per board, incremented when uptime falls) and compare them against the board's **uptime**, not just the wall clock.
 - **Router-side signal as a cross-check:** since the access points became router-managed, each board's Wi-Fi signal is also visible from the router ([home network monitoring](https://github.com/the-control-cabinet/home-network-monitoring-aimesh-ha)).
 
 ## Documents
@@ -82,7 +84,7 @@ flowchart LR
 ## Roadmap
 - [ ] Fleet register populated (13 boards)
 - [ ] VPin board moved onto the standards
-- [ ] Fleet-wide update after the ESPHome fix, one board first
+- [x] Fleet-wide change after a one-board test (list publish removed, 22 Nov)
 - [ ] Shared packages (ESPHome `packages:`) for the standard blocks
 
 ## Skills demonstrated (as built)

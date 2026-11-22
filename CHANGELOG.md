@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] - 2026-11-22
+- Conventions: keep periodic (interval) work small; count restarts per board against uptime during incidents (doc 02, README).
+- Change control: worked example of one board first (the 10-minute list publish removed on one board, 33.6 h clean, then the fleet) (doc 03, README).
+- Fleet register: scanner boards count-only, firmware 2026.10.2, last changes 20-22 Nov.
+
 ## [0.1.1] - 2026-11-03
 - README expanded: status, why standards, profiles and standard blocks inline, change control diagram with the real 2026.10 regression, conventions.
 

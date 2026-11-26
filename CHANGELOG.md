@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1] - 2026-11-26
+- Change control: worked example of a hold (ESPHome 2026.11.1 checked and held while tests run); per-board framework pin recorded (ESP-IDF 5.5.5, bridge issue #26); diagnostic builds flagged with a removal list (doc 03).
+- Fleet register: 1st-floor board pin (23 Nov); plant board diagnostic build (24 Nov).
+- README: change control and conventions.
+
 ## [0.2.0] - 2026-11-22
 - Conventions: keep periodic (interval) work small; count restarts per board against uptime during incidents (doc 02, README).
 - Change control: worked example of one board first (the 10-minute list publish removed on one board, 33.6 h clean, then the fleet) (doc 03, README).

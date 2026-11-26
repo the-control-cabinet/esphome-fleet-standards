@@ -10,6 +10,14 @@
 ## Worked example: one board first (20-22 Nov 2026)
 The 10-minute list publish was the suspect for in-service watchdog resets. It was removed on one board (Family Room / Kitchen), watched for 24 h+ (33.6 h, no restart, against 12 restarts before), and only then rolled out to the other seven, each built from its live YAML and validated before flashing. Details: [BLE repo, doc 03](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/03-incident-esphome-2026-10-watchdog.md).
 
+## Worked example: hold while tests run (23-26 Nov 2026)
+- **ESPHome 2026.11.1** was offered on 25 Nov while two single-board tests were running (the plant board's connection drops, the 1st-floor board's resets). The patch notes were read against the fleet (display, modem, image, ESP8266 OTA, voice, http_request, esp32_hosted, libsodium): nothing for these boards, so the update is **held** until both tests finish. Updating mid-test would have changed two variables at once.
+- **Framework pin on one board:** the 1st-floor board runs ESP-IDF 5.5.5 instead of the release's 5.5.6, because the shaver bridge component's issue #26 (5.5.6 drops BLE bonds). Recorded in the register so the board isn't "fixed" back to the default at the next update. The pin alone didn't stop its resets; re-bonding the shaver did ([BLE repo, doc 03](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/03-incident-esphome-2026-10-watchdog.md)).
+
+## Diagnostic builds
+- A diagnostic build is flagged as such in its header, in the register (firmware column) and in the owner's state register, with what to remove afterwards.
+- Example (plant board, 23-24 Nov): connection-drop counters, loop time and BSSID; Wi-Fi power saving off; two 20 ms peak-pressure sensors with `allow_other_uses` on their ADC pins. The peak sensors ruled out water hammer, and, unplanned, cut the board's API drops from ~2.3/h to ~0.4/h (steady traffic), so they stay until that lead is pinned down; then the whole block comes out in one flash.
+
 ## Renames
 Follow the [rename runbook](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/04-rename-and-cleanup-runbook.md): reconfigure HA, ignore the stale discovery, delete old MQTT devices, set areas, clear orphaned entities.
 

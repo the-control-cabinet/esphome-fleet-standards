@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.2] - 2026-11-27
+- Change control: worked example of the hold being lifted (accidental first board, soak time judged by risk, external components pinned to a release tag matching the integration).
+- Fleet register: whole fleet on ESPHome 2026.11.1 (27 Nov); 1st-floor board pin + shaver bridge 1.15.0; plant board heartbeat diagnostic build.
+
 ## [0.2.1] - 2026-11-26
 - Change control: worked example of a hold (ESPHome 2026.11.1 checked and held while tests run); per-board framework pin recorded (ESP-IDF 5.5.5, bridge issue #26); diagnostic builds flagged with a removal list (doc 03).
 - Fleet register: 1st-floor board pin (23 Nov); plant board diagnostic build (24 Nov).

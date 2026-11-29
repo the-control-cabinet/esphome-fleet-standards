@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] - 2026-11-29
+- Conventions: fast data to HA as averages (a board at ~7 messages/s dropped its session in short stalls); diagnostics trimmed to uptime, Wi-Fi signal and reset reason outside flagged builds; MQTT discovery audit (7 of 8 already off, the 8th fixed), clearing retained discovery topics, checking `_2` names before deleting; zsh tooling note.
+- Change control: retiring diagnostics (restart-counter package, 1st-floor debug sensors).
+- Fleet register: 1st-floor board and plant board builds of 29 Nov.
+
 ## [0.2.2] - 2026-11-27
 - Change control: worked example of the hold being lifted (accidental first board, soak time judged by risk, external components pinned to a release tag matching the integration).
 - Fleet register: whole fleet on ESPHome 2026.11.1 (27 Nov); 1st-floor board pin + shaver bridge 1.15.0; plant board heartbeat diagnostic build.

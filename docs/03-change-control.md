@@ -24,6 +24,8 @@ The 10-minute list publish was the suspect for in-service watchdog resets. It wa
 - A diagnostic build is flagged as such in its header, in the register (firmware column) and in the owner's state register, with what to remove afterwards.
 - Example (plant board, 23-24 Nov): connection-drop counters, loop time and BSSID; Wi-Fi power saving off; two 20 ms peak-pressure sensors with `allow_other_uses` on their ADC pins. The peak sensors ruled out water hammer, and, unplanned, cut the board's API drops from ~2.3/h to ~0.4/h (steady traffic), so they stay until that lead is pinned down; then the whole block comes out in one flash.
 
+- **Retiring diagnostics (29 Nov):** the restart-counter package (8 input numbers + an automation, from 19 Nov) removed once the incident closed (final counts kept in the incident record); the 1st-floor board's heap and loop-time sensors removed. The plant board's 29 Nov build is itself a flagged trial (heartbeat, counters, a last-warning recorder) until its 24 h verdict.
+
 ## Renames
 Follow the [rename runbook](https://github.com/the-control-cabinet/esp32-ble-presence-network/blob/main/docs/04-rename-and-cleanup-runbook.md): reconfigure HA, ignore the stale discovery, delete old MQTT devices, set areas, clear orphaned entities.
 

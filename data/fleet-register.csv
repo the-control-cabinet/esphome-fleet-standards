@@ -1,10 +1,10 @@
 board,profile,role,bluetooth,mqtt,firmware,last_change
 connection proxy - ground (interim),A,BLE connections ground floor,active,scanner (count only),2026.11.1,2026-11-27
-connection proxy - 1st,A,BLE connections 1st floor + shaver bridge,active,scanner (count only),2026.11.1 + ESP-IDF 5.5.5 pin (bridge issue #26) + shaver bridge 1.15.0 (component pinned to release v0.34.0),2026-11-27
+connection proxy - 1st,A,BLE connections 1st floor + shaver bridge,active,scanner (count only),2026.11.1 + ESP-IDF 5.5.5 pin (bridge issue #26) + shaver bridge 1.15.0 (component pinned to release v0.34.0); MQTT discovery off; diagnostic sensors removed,2026-11-29
 connection proxy - 2nd,A,BLE connections 2nd floor,active,scanner (count only),2026.11.1,2026-11-27
 passive proxies (x5),B,presence + discovery logger,passive,scanner (count only),2026.11.1,2026-11-27
 understairs plant,C,UFH/cooker monitoring,passive,none,2026.11.1,2026-11-27
 utility,C,water metering,passive,none,2026.11.1,2026-11-27
-control room,D,boiler plant monitoring,none,none,2026.11.1 diagnostic build (heartbeat test + connection counters + Wi-Fi power saving off; to remove),2026-11-27
+control room,D,boiler plant monitoring,none,none,"2026.11.1 traffic-cut build (1 s readings board-only, 5-10 s averages to HA); flagged diagnostics: heartbeat, connection counters, last-warning recorder, Wi-Fi power saving off (to remove after the 24 h verdict)",2026-11-29
 camera,E,camera,none,none,,
 VPin,E,rail current monitoring,passive,,,

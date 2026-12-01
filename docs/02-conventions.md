@@ -25,3 +25,27 @@
 
 ## Tooling note
 - The SSH add-on's shell is zsh: `*` patterns and `===` are interpreted before the command runs. Wrap one-off commands in `bash -c '...'`.
+
+## The "why did it drop" record (30 Nov 2026)
+Once a connection investigation ends, the boards keep **one** text sensor instead of counters and heartbeats. It holds the newest 3 events, each with a timestamp: API client connected or gone, Wi-Fi link up or lost, and filtered log warnings. Each entry:
+- has its ANSI codes and component prefix stripped;
+- ignores routine noise;
+- is capped at 250 characters.
+
+The timestamp is Home Assistant time, falling back to uptime. It costs one message per event, and the next drop explains itself (e.g. "api.connection: Buffer full, ping queued", 1 Dec). Note: "API client connected" also fires when the ESPHome log viewer attaches.
+
+## Contact check after maintenance (1 Dec 2026)
+After disturbing an analogue sensor's wiring, compare the **variance of successive readings** of its raw pin voltage before and after. Use a few hours each side, and drop any pair of readings that spans the work window. This separates a poor contact (frequent jumps) from real slow changes, which a plain min/max/standard deviation can't. In the worked example, three pressure boxes were reseated:
+- boiler: 0.85 → 0.72 mV²;
+- right inlet: 0.52 → 0.33 mV²;
+- left inlet: 10.4 → 17.4 mV², within its normal draw-transient range.
+
+So none of the contacts was faulty. The query is in the plant repo, doc 05.
+
+## Reading counters from long-term statistics (29 Nov 2026)
+- For a daily total of a counter that resets at midnight, read the **23:00 hourly bucket**. The 00:00 bucket carries the previous day's final value, which shows up as repeated pairs.
+- Alias tables explicitly (a bare `id` is ambiguous across `statistics` and `statistics_meta`).
+- For on-hours of a binary state, use the `states` table with `lead()` over `last_updated_ts`.
+
+## Entities a build stops providing
+ESPHome removes from Home Assistant any entity the new build no longer provides. Home Assistant keeps it under `deleted_entities` in the entity registry, so a registry grep still finds it. That isn't a live entity, and there's nothing to delete by hand.

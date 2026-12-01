@@ -5,6 +5,6 @@ connection proxy - 2nd,A,BLE connections 2nd floor,active,scanner (count only),2
 passive proxies (x5),B,presence + discovery logger,passive,scanner (count only),2026.11.1,2026-11-27
 understairs plant,C,UFH/cooker monitoring,passive,none,2026.11.1,2026-11-27
 utility,C,water metering,passive,none,2026.11.1,2026-11-27
-control room,D,boiler plant monitoring,none,none,"2026.11.1 traffic-cut build (1 s readings board-only, 5-10 s averages to HA); flagged diagnostics: heartbeat, connection counters, last-warning recorder, Wi-Fi power saving off (to remove after the 24 h verdict)",2026-11-29
+control room,D,boiler plant monitoring,none,none,"2026.11.1 tidy build (traffic-cut logic kept; heartbeat, counters, loop time and BSSID retired; flash_chip: mxic; timestamped network-log text sensor kept as the standard ""why did it drop"" record)",2026-11-30
 camera,E,camera,none,none,,
 VPin,E,rail current monitoring,passive,,,

@@ -12,6 +12,7 @@
 > - **Every board:** encrypted API, `!secret` credentials, one shared fallback-hotspot secret, `captive_portal`, INFO logging, heap and loop-time debug sensors.
 > - **MQTT only where used,** with discovery off; removed entirely elsewhere.
 > - **Change control:** one board first, check uptime, then roll out; hold upgrades during a known regression; pin external components to a release.
+> - **Diagnostics that retire:** heartbeats and counters during an investigation, then one timestamped "why did it drop" log sensor; a variance check of the raw pin readings after any wiring work (latest, 30 Nov-1 Dec: [doc 02](docs/02-conventions.md#the-why-did-it-drop-record-30-nov-2026)).
 
 **Portfolio position:** Automation level · controller standards. Related: [BLE network](https://github.com/the-control-cabinet/esp32-ble-presence-network) (profiles in practice, watchdog incident) · [plant monitoring](https://github.com/the-control-cabinet/heating-plant-monitoring-esphome) · [water metering](https://github.com/the-control-cabinet/mains-water-metering-modbus-rtu) · [security baseline](https://github.com/the-control-cabinet/smart-home-security-baseline)
 
@@ -22,7 +23,7 @@
 | Item | Status |
 |---|---|
 | Board profiles A-E and standard blocks | ✅ In use across the fleet ([doc 01](docs/01-profiles.md)) |
-| Naming, secrets, logging and diagnostics conventions | ✅ In use ([doc 02](docs/02-conventions.md)) |
+| Naming, secrets, logging and diagnostics conventions | ✅ In use ([doc 02](docs/02-conventions.md)) · network-log record, contact check, statistics counter method (1 Dec) |
 | Change control: one board first, holds during regressions | ✅ In use ([doc 03](docs/03-change-control.md)), tested by a real regression |
 | Fleet register | ✅ Started ([data/fleet-register.csv](data/fleet-register.csv)) |
 | Shared `packages:` for the standard blocks; VPin board brought onto the standards | ⏳ To do |

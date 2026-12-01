@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.4] - 2026-12-01
+- Conventions: the "why did it drop" network-log record replaces heartbeats and counters; the contact check after maintenance (variance of successive pin-voltage readings, worked example); reading daily counters from the 23:00 statistics bucket; entities a build stops providing.
+- Fleet register: control room tidy build (30 Nov), diagnostics retired.
+
 ## [0.2.3] - 2026-11-29
 - Conventions: fast data to HA as averages (a board at ~7 messages/s dropped its session in short stalls); diagnostics trimmed to uptime, Wi-Fi signal and reset reason outside flagged builds; MQTT discovery audit (7 of 8 already off, the 8th fixed), clearing retained discovery topics, checking `_2` names before deleting; zsh tooling note.
 - Change control: retiring diagnostics (restart-counter package, 1st-floor debug sensors).

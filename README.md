@@ -3,13 +3,13 @@
 **The standards that keep 13 ESPHome controllers consistent and supportable, the way a BMS integrator standardises its outstations: board profiles by role, naming, secrets, logging and diagnostics, MQTT policy, fallback access, change control (one board first) and the rename runbook. Written from real fleet work, including a fleet-wide rework and a firmware-regression investigation.**
 
 [![YouTube](https://img.shields.io/badge/YouTube-The%20Control%20Cabinet-red?logo=youtube)](https://www.youtube.com/channel/UC5Cupmz7vlfcodpCX7k8iuQ)
-[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet/the-control-cabinet)
+[![Portfolio](https://img.shields.io/badge/Portfolio-the--control--cabinet-24292f?logo=github)](https://github.com/the-control-cabinet)
 ![Domain](https://img.shields.io/badge/BMS-fleet%20standards-blue)
 ![Status](https://img.shields.io/badge/Status-Live%20(documenting)-yellow)
 
 > **The short version:**
 > - **Four profiles:** active-connection BLE proxy · passive proxy + discovery logger · lean monitoring board · no-Bluetooth plant board.
-> - **Every board:** encrypted API, `!secret` credentials, one shared fallback-hotspot secret, `captive_portal`, INFO logging, heap and loop-time debug sensors.
+> - **Every board:** encrypted API, `!secret` credentials, a fallback hotspot (one shared secret, local-only, used only when Wi-Fi fails), `captive_portal`, INFO logging and basic health sensors. Investigation diagnostics (heartbeats, counters, loop time) are added in a flagged build and retired afterwards.
 > - **MQTT only where used,** with discovery off; removed entirely elsewhere.
 > - **Change control:** one board first, check uptime, then roll out; hold upgrades during a known regression; pin external components to a release.
 > - **Diagnostics that retire:** heartbeats and counters during an investigation, then one timestamped "why did it drop" log sensor; a variance check of the raw pin readings after any wiring work (latest, 30 Nov-1 Dec: [doc 02](docs/02-conventions.md#the-why-did-it-drop-record-30-nov-2026)).

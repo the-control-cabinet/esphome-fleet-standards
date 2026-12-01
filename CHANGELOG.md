@@ -1,5 +1,8 @@
 # Changelog
 
+## [0.2.5] - 2026-12-01 (batch 22)
+- README: 'every board' standards reworded so investigation diagnostics are clearly temporary (consistent with the retiring-diagnostics rule); the shared fallback-hotspot secret stated with its limits. Status moved from the title; portfolio badge links to the account page.
+
 ## [0.2.4] - 2026-12-01
 - Conventions: the "why did it drop" network-log record replaces heartbeats and counters; the contact check after maintenance (variance of successive pin-voltage readings, worked example); reading daily counters from the 23:00 statistics bucket; entities a build stops providing.
 - Fleet register: control room tidy build (30 Nov), diagnostics retired.
